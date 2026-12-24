@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source-exact quiz"
+  short_description: "Build quizzes with source wording and options"
+  default_prompt: "Use $source-exact-quiz to build an offline HTML quiz and preserve the source questions and options verbatim."

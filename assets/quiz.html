@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Тренажёр</title>
+<style>
+:root{--bg:#f7f7f3;--paper:#fff;--ink:#242839;--muted:#777b88;--line:#e5e6e9;--purple:#6652c6;--purple-bg:#f0edfc;--green:#18745b;--green-bg:#eaf6ef;--red:#b34a50;--red-bg:#fdf0ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.45}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9d8ce3;outline-offset:3px}[hidden]{display:none!important}a{color:var(--purple)}.app{max-width:1260px;margin:auto;padding:0 32px 70px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:-.3px;font-size:18px}.brand-icon{background:var(--ink);color:#fff;border-radius:10px;padding:6px 10px;font-family:monospace;font-size:18px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.5px;font-weight:500;display:block}.switch{display:flex;background:#eeefea;border-radius:9px;padding:4px}.switch button{border:0;background:transparent;color:var(--muted);padding:7px 16px;border-radius:6px;font-size:13px}.switch button.active{background:white;box-shadow:0 1px 5px #0000000c;color:var(--ink)}.hero{display:flex;gap:20px;justify-content:space-between;align-items:center;padding:36px 0 25px}.eyebrow{font:11px/1.5 monospace;letter-spacing:1.5px;color:var(--purple);text-transform:uppercase}h1{font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-1.1px;margin:9px 0 11px}.hero p{margin:0;color:var(--muted);max-width:650px}.primary,.secondary,.ghost{border:1px solid var(--line);border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;white-space:nowrap}.primary{background:var(--purple);color:white;border-color:var(--purple)}.primary:hover{background:#5541b2}.secondary{background:white;color:var(--ink)}.ghost{color:var(--muted);background:transparent}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);background:white;border-radius:12px;padding:17px 20px}.stat-label{font-size:12px;color:var(--muted)}.stat strong{font-size:28px;letter-spacing:-1px;display:block;margin:5px 0 0;font-weight:650}.stat strong small{font-size:14px;color:var(--muted);letter-spacing:0;font-weight:400}.stat.green strong{color:var(--green)}.stat.purple strong{color:var(--purple)}.progress{margin:18px 0 29px}.progress-line{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}.track{height:6px;border-radius:9px;background:#e9e8e3;overflow:hidden}.fill{height:100%;background:var(--purple);transition:width .25s;width:0}.workspace{display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;align-items:start}.sidebar{position:sticky;top:20px}.sidebar-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin:0 0 10px}.topic-list{display:flex;flex-direction:column;gap:5px}.topic{display:block;text-align:left;border:1px solid transparent;background:transparent;width:100%;padding:10px 11px;border-radius:9px;color:var(--muted);font-size:13px}.topic:hover{background:#efeee8}.topic.active{background:var(--purple-bg);border-color:#ddd5f4;color:var(--purple)}.topic-row{display:flex;gap:10px;align-items:center;justify-content:space-between}.topic-row b{font-weight:550}.topic-row small{font:11px monospace;white-space:nowrap}.topic .track{height:3px;background:#e4e2e8;margin-top:9px}.topic .fill{background:#a297ce}.topic.active .fill{background:var(--purple)}.sidebar-note{font-size:11px;color:var(--muted);margin:22px 11px 12px;line-height:1.7}.sidebar-actions{margin:0 11px;display:flex;flex-wrap:wrap;gap:12px}.text-btn{padding:0;border:0;background:transparent;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px}.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.tools h2{font-size:20px;letter-spacing:-.4px;margin:0}.search{min-width:0;width:235px;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12px}.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.filter{border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:12px;padding:6px 10px}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}.list-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:13px}.question-card{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:23px 25px;margin-bottom:15px;scroll-margin-top:20px}.question-card.correct{border-color:#b5d9c4}.question-card.wrong{border-color:#e7c0c1}.q-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:10px;margin-bottom:12px}.q-label{text-transform:uppercase;letter-spacing:.7px}.bookmark{border:0;background:transparent;color:#a5a6af;font-size:20px;padding:0 3px;line-height:1.2}.bookmark.on{color:var(--purple)}.question-card h3{font-size:16px;line-height:1.6;font-weight:600;margin:0 0 5px;overflow-wrap:anywhere;white-space:pre-wrap}.hint{font-size:11px;color:var(--muted);margin:0 0 16px}.options{display:flex;flex-direction:column;gap:7px}.option{display:flex;align-items:flex-start;gap:11px;position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;cursor:pointer;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.option:hover{border-color:#b3a8da;background:#fcfbff}.option.selected{border-color:#a494d6;background:var(--purple-bg)}.option input{accent-color:var(--purple);margin:4px 0 0;flex-shrink:0}.option .letter{font:11px/1.9 monospace;color:var(--muted)}.option .opt-text{min-width:0;white-space:pre-wrap}.option.good{border-color:#a5cfb8;background:var(--green-bg);color:var(--green)}.option.bad{border-color:#e3abad;background:var(--red-bg);color:var(--red)}.card-foot{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:16px}.check{padding:8px 14px}.status{font-size:12px;font-weight:600}.status.ok{color:var(--green)}.status.bad{color:var(--red)}.explanation{margin-top:16px;padding:14px 15px;background:#f7f7fa;border-radius:8px;font-size:12px;color:#656977}.explanation summary{font-weight:600;cursor:pointer;color:var(--ink)}.explanation p{margin:9px 0 0}.explanation ul{padding-left:18px;margin-bottom:0}.explanation li{padding-top:7px}.nuance{padding:10px 12px;background:#fcf7e9;border-radius:6px;color:#89703a}.empty{border:1px dashed #cfccd9;border-radius:12px;text-align:center;padding:45px 20px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:8px}.session-banner,.results{border:1px solid #d8cff1;background:var(--purple-bg);border-radius:12px;padding:20px;margin-bottom:20px}.session-banner .row,.results .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.session-banner p,.results p{font-size:13px;color:#77708d;margin:6px 0 12px}.results h2{margin:0;font-size:24px}.results .numbers{font-size:13px;margin:12px 0}.results button{margin:5px 5px 0 0}.source-note{font-size:11px;color:var(--muted);margin:28px 0;line-height:1.8}.notice{padding:12px 16px;background:#fff1d5;color:#755f32;border-radius:8px;margin:14px 0;font-size:12px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;border-radius:9px;box-shadow:0 8px 30px #0002;padding:12px 20px;font-size:13px;z-index:10;max-width:90vw}dialog{border:1px solid var(--line);border-radius:16px;padding:27px;max-width:510px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 20px 100px #0002}dialog::backdrop{background:#25243966;backdrop-filter:blur(3px)}dialog h2{margin:0 0 8px;font-size:22px}dialog p{font-size:13px;color:var(--muted)}dialog label{display:block;font-size:12px;font-weight:600;margin:17px 0 6px}dialog input[type=number],dialog select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink)}.dialog-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.theory{background:white;padding:28px;border:1px solid var(--line);border-radius:13px;margin-top:20px;overflow-wrap:anywhere}.theory h2{font-size:24px;margin-top:0}.theory h3{font-size:19px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:20px}.theory p,.theory li{font-size:14px}.theory .toc{padding:16px;background:var(--purple-bg);border-radius:8px;line-height:2}.theory .callout,.theory .example{padding:16px;background:#f0f5f8;border-radius:8px;font-size:13px}.theory table{border-collapse:collapse;display:block;overflow:auto;font-size:13px}.theory td,.theory th{padding:9px;border:1px solid var(--line);vertical-align:top;text-align:left}.theory th{background:#f5f4fa}code{font-size:.92em;background:#f0eff6;padding:2px 4px;border-radius:3px}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:17px;font:11px monospace;color:#9595a0;display:flex;justify-content:space-between;gap:10px}.mobile-topics{display:none}.back-top{font-size:12px;text-decoration:none;color:var(--muted)}@media(max-width:900px){.app{padding:0 20px 50px}.workspace{grid-template-columns:200px minmax(0,1fr);gap:18px}.question-card{padding:20px}.stat{padding:15px}.topic{font-size:12px}.search{width:190px}}@media(max-width:680px){.app{padding:0 15px 40px}.topbar{padding:17px 0;gap:8px}.brand{font-size:16px}.brand small{font-size:9px}.switch button{padding:7px 11px;font-size:12px}.hero{align-items:flex-start;flex-direction:column;padding:27px 0 23px;gap:16px}.hero p{font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px 16px}.stat strong{font-size:26px}.progress{margin-bottom:22px}.workspace{display:block}.sidebar{position:static;margin-bottom:24px}.sidebar-title{margin-bottom:8px}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topic{border-color:var(--line);background:white;padding:10px;font-size:11px}.topic-row b{font-weight:500}.topic-row small{font-size:10px}.sidebar-note,.sidebar-actions{display:none}.tools{flex-direction:column;align-items:stretch;gap:10px}.search{width:100%;font-size:14px;padding:11px 12px}.tools h2{font-size:20px}.question-card{padding:18px 15px}.question-card h3{font-size:15px}.q-meta{font-size:9px}.option{padding:11px 10px;font-size:13px;gap:8px}.filters{gap:5px}.filter{font-size:11px;padding:7px 9px}.list-meta{font-size:10px}.theory{padding:20px 16px}.theory h2{font-size:21px}.source-note .text-btn{font-size:11px}footer{flex-wrap:wrap}.mobile-actions{display:inline!important}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+#generator{max-width:680px;max-height:calc(100dvh - 32px);overflow-y:auto}#generator>p{margin:8px 0 19px}.picker-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 10px}.picker-heading strong{font-size:12px}.picker-actions{display:flex;gap:13px}.topic-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.topic-choice{position:relative;min-width:0;display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid var(--line);border-radius:11px;background:white;padding:13px 11px;color:var(--ink);transition:border-color .15s,background .15s}.topic-choice:hover{border-color:#b6a6e1}.topic-choice[aria-pressed=true]{background:var(--purple-bg);border-color:var(--purple)}.topic-icon{display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;border-radius:8px;background:#f3f3f6;color:#848493}.topic-choice[aria-pressed=true] .topic-icon{background:#e2daf9;color:var(--purple)}.topic-icon svg{width:19px;height:19px}.choice-copy{min-width:0;padding-right:6px}.choice-copy b{font-size:11px;line-height:1.45;display:block;font-weight:600}.choice-copy small{font-size:10px;display:block;color:var(--muted);margin-top:5px}.choice-check{position:absolute;right:6px;top:5px;font-size:10px;color:var(--purple);opacity:0}.topic-choice[aria-pressed=true] .choice-check{opacity:1}.pool-picker{display:flex;flex-wrap:wrap;gap:7px}.pool-choice{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--muted);font-size:12px}.pool-choice[aria-pressed=true]{background:var(--purple-bg);border-color:var(--purple);color:var(--purple)}#poolHint{min-height:20px;font-size:12px}#generator .dialog-foot{margin-top:17px}#testCount{max-width:140px} @media(max-width:500px){#generator{padding:21px 17px}.topic-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.topic-choice{padding:12px 9px;gap:7px}.topic-icon{width:27px;height:27px}.choice-copy b{font-size:10px}.choice-copy small{font-size:9px}.picker-actions{gap:10px}.picker-actions .text-btn{font-size:10px}}
+
+:root { --muted: #606574; }
+.block-tabs { flex-wrap: wrap; }
+@media (min-width: 681px) {
+  .workspace > .sidebar { max-height: calc(100vh - 40px); overflow-y: auto; padding: 4px; }
+}
+.q-label { text-transform: uppercase; }
+.quiz-stimulus { margin: 15px 0; }
+.quiz-stimulus img { display: block; max-width: 100%; height: auto; }
+.question-card h3, .match-row > span { white-space: pre-wrap; }
+.option:has(input:checked) { border-color: #a494d6; background: var(--purple-bg); }
+.option.good { border-color: #a5cfb8; background: var(--green-bg); }
+.option.bad { border-color: #e3abad; background: var(--red-bg); }
+.option-mark { margin-left: 8px; font-size: 11px; font-weight: 700; }
+.written-answer { color: var(--ink); background: white; border: 1px solid #c8c9d3; border-radius: 8px; width: min(100%, 410px); padding: 10px 12px; min-width: 0; }
+.match-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; background: #f8f7fb; border-radius: 8px; font-size: 13px; }
+.match-row select { width: 100%; }
+.match-row.matched { background: var(--green-bg); }
+.match-row.mismatched { background: var(--red-bg); }
+.answer-review { margin: 12px 0; }
+.answer-review dt { font-weight: 700; }
+.answer-review dd { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 9px; }
+.results h2 { margin: 0; }
+.results > .explanation { margin-top: 12px; }
+.topic-picker .topic-choice { min-height: 64px; }
+#topicTitle { scroll-margin-top: 12px; }
+@media (max-width: 680px) {
+  .topbar { align-items: flex-start; }
+  .block-tabs button { font-size: 12px; padding: 6px 8px; }
+  .match-row { grid-template-columns: 1fr; gap: 5px; }
+  .written-answer, .search { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .topbar { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="top">
+
+    <div class="topbar" id="blockBar"><nav class="switch block-tabs" id="blockTabs" aria-label="Блок вопросов"></nav></div>
+    <header class="hero"><div><h1 id="quizTitle"></h1></div><button class="primary" id="openGenerator">Собрать тест <span aria-hidden="true">↗</span></button></header>
+    <div id="storageWarning" class="notice" hidden>Автосохранение недоступно. Чтобы продолжить позже, скачайте данные кнопкой «Сохранить прогресс».</div>
+    <section class="stats" aria-label="Прогресс блока">
+      <div class="stat"><div class="stat-label">Вопросов в блоке</div><strong id="bankStat">0</strong></div>
+      <div class="stat purple"><div class="stat-label">Решено с проверкой</div><strong id="doneStat">0</strong></div>
+      <div class="stat green"><div class="stat-label">Верных ответов</div><strong id="correctStat">0</strong></div>
+      <div class="stat"><div class="stat-label">Точность среди решённых</div><strong id="accuracyStat">—</strong></div>
+    </section>
+    <div class="progress">
+      <div class="progress-line"><span id="progressText"></span><span id="progressPct"></span></div>
+      <div class="track" role="progressbar" aria-label="Выполнено вопросов" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" id="globalProgress"><div class="fill" id="globalFill"></div></div>
+    </div>
+<section id="trainingView"><div id="resultPanel" class="results" hidden aria-live="polite"></div><section id="sessionBanner" class="session-banner" hidden><div class="row"><strong>Тест без подсказок</strong><button class="primary" id="finishSession">Завершить и проверить</button></div><p id="sessionText"></p><div class="track"><div class="fill" id="sessionFill"></div></div><button class="text-btn" id="cancelSession" style="margin-top:13px">Выйти из теста</button></section>
+<div class="workspace"><aside class="sidebar" aria-label="Темы"><div class="sidebar-title">ТЕМЫ</div><div id="topics" class="topic-list"></div><p class="sidebar-note">Прогресс сохраняется в этом браузере. Можно закрыть файл и продолжить позже.</p><div class="sidebar-actions"><button class="text-btn" data-action="export">Сохранить прогресс</button><button class="text-btn" data-action="import">Загрузить</button><button class="text-btn" data-action="reset">Сбросить</button></div></aside>
+<main><div class="tools"><h2 id="topicTitle" tabindex="-1">Все вопросы</h2><input id="search" class="search" type="search" placeholder="Поиск по вопросам…" aria-label="Поиск по вопросам и вариантам"></div><div class="filters" id="filters" aria-label="Фильтр вопросов"></div><div class="list-meta"><span id="shownCount"></span><button class="text-btn" id="retryErrors">Повторить ошибки</button></div><div id="questions"></div><p class="source-note">В заданиях с несколькими вариантами и сопоставлением для полного балла нужны все верные ответы.<br><span class="mobile-actions" style="display:none"><button class="text-btn" data-action="export">Сохранить прогресс</button> · <button class="text-btn" data-action="import">Загрузить</button> · <button class="text-btn" data-action="reset">Сбросить</button></span></p></main></div></section>
+
+</div>
+<dialog id="generator" aria-labelledby="generatorTitle"><h2 id="generatorTitle">Собрать свой тест</h2><p>Выберите темы и число вопросов. Ответы и разбор появятся после завершения теста.</p><div class="picker-heading"><strong id="topicsLabel">Темы теста</strong><div class="picker-actions"><button class="text-btn" id="selectAllTopics">Выбрать все</button><button class="text-btn" id="clearTopics">Снять выбор</button></div></div><div id="testTopics" class="topic-picker" role="group" aria-labelledby="topicsLabel"></div><div class="picker-heading"><strong id="poolLabel">Какие вопросы включить</strong></div><div id="testPool" class="pool-picker" role="group" aria-labelledby="poolLabel"><button class="pool-choice" data-pool="all" aria-pressed="true">Все вопросы</button><button class="pool-choice" data-pool="new" aria-pressed="false">Не решённые</button><button class="pool-choice" data-pool="wrong" aria-pressed="false">Ошибки</button><button class="pool-choice" data-pool="star" aria-pressed="false">Избранное</button></div><label for="testCount">Количество вопросов</label><input id="testCount" type="number" min="1" value="20" required><p id="poolHint" role="status" aria-live="polite"></p><div class="dialog-foot"><button class="secondary" id="closeGenerator">Отмена</button><button class="primary" id="startSession">Начать тест</button></div></dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="dialog-foot"><button class="secondary" id="confirmNo">Отмена</button><button class="primary" id="confirmYes">Продолжить</button></div></dialog>
+<input id="importFile" type="file" accept="application/json,.json" hidden><div id="toast" class="toast" role="status" hidden></div>
+
+<noscript><p class="notice">Для проверки ответов включите JavaScript в браузере.</p></noscript>
+<script>
+const BANK = /* QUIZ_DATA */ null;
+const SUBJECT = BANK.storageId;
+const KEY = SUBJECT + '-exam-practice-v1';
+const TOPICS = BANK.topics;
+const BLOCK_TITLES = BANK.blocks;
+const DEFAULT_BLOCK = Object.keys(BLOCK_TITLES)[0];
+const Q = BANK.questions;
+
+const $ = id => document.getElementById(id);
+const byId = new Map(Q.map(q => [q.id, q]));
+const emptyState = () => ({ version: 1, subject: SUBJECT, records: {}, drafts: {}, stars: [], session: null, result: null });
+let state = emptyState();
+let block = DEFAULT_BLOCK;
+let topic = 'all';
+let filter = 'all';
+let query = '';
+let pickedTopics = new Set();
+let poolKind = 'all';
+let pendingConfirmation;
+let toastTimer;
+
+const inputHints = {
+  single: 'Выберите один ответ.',
+  multi: 'Выберите все подходящие варианты.',
+  text: 'Введите короткий ответ.',
+  match: 'Подберите ответ для каждой строки.',
+};
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function button(text, className, onClick) {
+  const node = element('button', className, text);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
+}
+
+function normalized(text) {
+  return text.toLocaleLowerCase('ru').replaceAll('ё', 'е').trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
+}
+
+function hasAnswer(q, answer) {
+  return q.type === 'match' ? answer.some(Boolean) : answer.some(value => value.trim());
+}
+
+function complete(q, answer) {
+  return q.type === 'match' ? answer.length === q.rows.length && answer.every(Boolean) : hasAnswer(q, answer);
+}
+
+function isCorrect(q, answer) {
+  if (!complete(q, answer)) return false;
+  if (q.type === 'text') return q.answers.some(value => normalized(value) === normalized(answer[0]));
+  if (q.type === 'match') return q.rows.every((row, index) => row.answer === answer[index]);
+  const correct = q.opts.filter(option => option.correct);
+  return correct.length === answer.length && correct.every(option => answer.includes(option.letter));
+}
+
+function validAnswer(q, answer) {
+  if (!Array.isArray(answer) || !answer.every(value => typeof value === 'string')) return false;
+  if (q.type === 'text') return answer.length <= 1 && (answer[0]?.length ?? 0) <= 200;
+  if (q.type === 'match') {
+    return answer.length === 0 || answer.length === q.rows.length &&
+      answer.every(value => value === '' || q.opts.some(option => option.letter === value));
+  }
+  return (q.type !== 'single' || answer.length <= 1) && new Set(answer).size === answer.length &&
+    answer.every(value => q.opts.some(option => option.letter === value));
+}
+
+function normalizeState(raw) {
+  if (raw?.subject !== SUBJECT || raw.version !== 1 || !raw.records || typeof raw.records !== 'object') {
+    throw new Error('Выберите файл прогресса этого тренажёра.');
+  }
+  const clean = emptyState();
+  for (const q of Q) {
+    const record = raw.records[q.id];
+    const draft = raw.drafts?.[q.id];
+    if (q.graded && validAnswer(q, record) && hasAnswer(q, record)) clean.records[q.id] = record;
+    if (validAnswer(q, draft)) clean.drafts[q.id] = draft;
+  }
+  if (Array.isArray(raw.stars)) clean.stars = [...new Set(raw.stars.filter(id => byId.has(id)))];
+
+  function validIds(ids) {
+    return Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length &&
+      ids.every(id => byId.get(id)?.graded && byId.get(id).block === byId.get(ids[0]).block);
+  }
+
+  if (validIds(raw.session?.ids)) {
+    clean.session = { ids: raw.session.ids, answers: {} };
+    for (const id of clean.session.ids) {
+      const answer = raw.session.answers?.[id];
+      if (validAnswer(byId.get(id), answer)) clean.session.answers[id] = answer;
+    }
+  }
+
+  const items = raw.result?.items;
+  if (Array.isArray(items) && validIds(items.map(item => item?.id)) &&
+      items.every(item => validAnswer(byId.get(item.id), item.answer))) {
+    clean.result = { items };
+  }
+  return clean;
+}
+
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) state = normalizeState(JSON.parse(raw));
+} catch {
+  $('storageWarning').hidden = false;
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    $('storageWarning').hidden = true;
+  } catch {
+    $('storageWarning').hidden = false;
+  }
+}
+
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3200);
+}
+
+function confirmAction(title, description, action) {
+  pendingConfirmation = action;
+  $('confirmTitle').textContent = title;
+  $('confirmText').textContent = description;
+  $('confirmDialog').showModal();
+}
+
+$('confirmYes').onclick = () => {
+  const action = pendingConfirmation;
+  $('confirmDialog').close();
+  action?.();
+};
+$('confirmNo').onclick = () => $('confirmDialog').close();
+$('confirmDialog').onclose = () => { pendingConfirmation = undefined; };
+
+const questionBlock = q => q.block;
+const questionsByBlock = new Map(Object.keys(BLOCK_TITLES).map(
+    key => [key, Q.filter(q => questionBlock(q) === key)]));
+const numbersById = new Map([...questionsByBlock.values()].flatMap(
+    questions => questions.map((q, index) => [q.id, index + 1])));
+const displayNumber = q => numbersById.get(q.id);
+
+function blockQuestions() {
+  return state.session ? state.session.ids.map(id => byId.get(id)) : questionsByBlock.get(block);
+}
+
+function status(q) {
+  if (!q.graded) return 'reference';
+  if (!state.records[q.id]) return 'new';
+  return isCorrect(q, state.records[q.id]) ? 'correct' : 'wrong';
+}
+
+function matches(q, kind) {
+  return kind === 'all' || (kind === 'star' ? state.stars.includes(q.id) : status(q) === kind);
+}
+
+function scope() {
+  return blockQuestions().filter(q => topic === 'all' || q.topic === Number(topic));
+}
+
+function resetFilters() {
+  topic = 'all';
+  filter = 'all';
+  query = '';
+  $('search').value = '';
+}
+
+function renderProgress() {
+  const bank = questionsByBlock.get(block);
+  const gradable = bank.filter(q => q.graded);
+  const solved = gradable.filter(q => state.records[q.id]);
+  const correct = solved.filter(q => status(q) === 'correct').length;
+  const percent = gradable.length ? Math.round(solved.length / gradable.length * 100) : 0;
+  const topicCount = new Set(bank.map(q => q.topic)).size;
+  $('bankStat').replaceChildren(String(bank.length), element('small', '', ' / тем: ' + topicCount));
+  $('doneStat').replaceChildren(String(solved.length), element('small', '', ' / ' + gradable.length));
+  $('correctStat').textContent = correct;
+  $('accuracyStat').textContent = solved.length ? Math.round(correct / solved.length * 100) + '%' : '—';
+  $('progressText').textContent = gradable.length
+    ? solved.length + ' решено · ' + (gradable.length - solved.length) + ' осталось'
+    : 'В этом блоке нет заданий с ключом';
+  $('progressPct').textContent = percent + '% выполнено';
+  $('globalFill').style.width = percent + '%';
+  $('globalProgress').setAttribute('aria-valuemax', Math.max(1, gradable.length));
+  $('globalProgress').setAttribute('aria-valuenow', solved.length);
+
+  $('sessionBanner').hidden = !state.session;
+  $('openGenerator').hidden = Boolean(state.session);
+  $('openGenerator').disabled = gradable.length === 0;
+  $('trainingView').dataset.block = block;
+  $('blockTabs').querySelectorAll('button').forEach(tab => {
+    const active = block === tab.dataset.block;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-pressed', String(active));
+    tab.disabled = Boolean(state.session) && !active;
+  });
+  if (!state.session) return;
+  const total = state.session.ids.length;
+  const count = state.session.ids.filter(id => complete(byId.get(id), state.session.answers[id] || [])).length;
+  $('sessionText').textContent = 'Ответы заполнены: ' + count + ' из ' + total;
+  $('sessionFill').style.width = count / total * 100 + '%';
+}
+
+function renderTopics() {
+  const bank = blockQuestions();
+  const root = $('topics');
+  root.replaceChildren();
+  for (const [id, name] of [['all', 'Все вопросы'], ...TOPICS.map((name, index) => [String(index), name])]) {
+    const group = bank.filter(q => id === 'all' || q.topic === Number(id));
+    if (!group.length) continue;
+    const solved = group.filter(q => state.records[q.id]).length;
+    const gradable = group.filter(q => q.graded).length;
+    const topicButton = button('', 'topic' + (topic === id ? ' active' : ''), () => {
+      topic = id;
+      render();
+      if (innerWidth < 681) $('topicTitle').scrollIntoView({ block: 'start' });
+    });
+    topicButton.setAttribute('aria-pressed', String(topic === id));
+    const row = element('span', 'topic-row');
+    row.append(element('b', '', name), element('small', '', solved + '/' + gradable));
+    const track = element('div', 'track');
+    const fill = element('div', 'fill');
+    fill.style.width = (gradable ? solved / gradable * 100 : 0) + '%';
+    track.append(fill);
+    topicButton.append(row, track);
+    root.append(topicButton);
+  }
+}
+
+function renderFilters() {
+  const root = $('filters');
+  root.replaceChildren();
+  const labels = [['all', 'Все'], ['new', 'Не решены'], ['wrong', 'Ошибки'], ['correct', 'Верные'], ['star', 'Избранное']];
+  for (const [kind, title] of labels) {
+    if (state.session && kind !== 'all' && kind !== 'star') continue;
+    const count = scope().filter(q => matches(q, kind)).length;
+    const chip = button(title + ' · ' + count, 'filter' + (filter === kind ? ' active' : ''), () => {
+      filter = kind;
+      render();
+    });
+    chip.setAttribute('aria-pressed', String(filter === kind));
+    root.append(chip);
+  }
+  $('retryErrors').hidden = Boolean(state.session);
+  $('retryErrors').disabled = !scope().some(q => status(q) === 'wrong');
+}
+
+function selection(q) {
+  if (state.session) return state.session.answers[q.id] || [];
+  return state.records[q.id] || state.drafts[q.id] || [];
+}
+
+function stimulus(q) {
+  const figure = element('figure', 'quiz-stimulus');
+  const image = element('img');
+  image.src = q.image.url;
+  image.alt = q.image.alt;
+  image.loading = 'lazy';
+  figure.append(image);
+  return figure;
+}
+
+function answerText(q, answer) {
+  if (!hasAnswer(q, answer)) return 'Без ответа';
+  if (q.type === 'text') return answer[0];
+  const labels = new Map(q.opts.map(option => [option.letter, option.text]));
+  if (q.type === 'match') return q.rows.map((row, i) => row.label + ' → ' + (labels.get(answer[i]) || 'Без ответа')).join('\n');
+  return answer.map(value => labels.get(value)).join('\n');
+}
+
+function keyAnswer(q) {
+  if (q.type === 'text') return [q.answers[0]];
+  if (q.type === 'match') return q.rows.map(row => row.answer);
+  return q.opts.filter(option => option.correct).map(option => option.letter);
+}
+
+function review(q, answer, title, open = false) {
+  const details = element('details', 'explanation');
+  details.open = open;
+  details.append(element('summary', '', title));
+  const answers = element('dl', 'answer-review');
+  answers.append(element('dt', '', 'Ваш ответ'), element('dd', '', answerText(q, answer)),
+                 element('dt', '', 'Правильный ответ'), element('dd', '', answerText(q, keyAnswer(q))));
+  details.append(answers);
+  if (q.explanation) details.append(element('p', '', q.explanation));
+  if (q.source) details.append(element('p', 'source-note', q.source));
+  return details;
+}
+
+function renderControls(q, answer, checked, root) {
+  if (q.type === 'text') {
+    const input = element('input', 'written-answer');
+    input.type = 'text';
+    input.maxLength = 200;
+    input.placeholder = 'Ваш ответ';
+    input.setAttribute('aria-label', 'Ваш ответ');
+    input.autocomplete = 'off';
+    input.disabled = checked;
+    input.value = answer[0] || '';
+    root.append(input);
+    return () => [input.value];
+  }
+
+  if (q.type === 'match') {
+    const inputs = q.rows.map((row, index) => {
+      const label = element('label', 'match-row');
+      const caption = element('span', '', row.label);
+      const select = element('select', 'written-answer');
+      select.append(new Option('Выберите соответствие', ''));
+      for (const option of q.opts) select.append(new Option(option.text, option.letter));
+      select.value = answer[index] || '';
+      select.disabled = checked;
+      if (checked) label.classList.add(select.value === row.answer ? 'matched' : 'mismatched');
+      label.append(caption, select);
+      root.append(label);
+      return select;
+    });
+    return () => inputs.map(input => input.value);
+  }
+
+  const inputs = q.opts.map(option => {
+    const label = element('label', 'option');
+    const input = element('input');
+    input.type = q.type === 'multi' ? 'checkbox' : 'radio';
+    input.name = 'answer-' + q.id;
+    input.value = option.letter;
+    input.checked = answer.includes(input.value);
+    input.disabled = checked;
+    const text = element('span', 'opt-text', option.text);
+    if (checked && (option.correct || input.checked)) {
+      label.classList.add(option.correct ? 'good' : 'bad');
+      const mark = option.correct ? (input.checked ? '✓ Ваш ответ' : '✓ Верный вариант') : '× Ваш ответ';
+      text.append(element('span', 'option-mark', mark));
+    }
+    label.append(input, text);
+    root.append(label);
+    return input;
+  });
+  return () => inputs.filter(input => input.checked).map(input => input.value);
+}
+
+function makeCard(q) {
+  const checked = !state.session && Boolean(state.records[q.id]);
+  const answer = selection(q);
+  const correct = checked && isCorrect(q, answer);
+  const card = element('article', 'question-card' + (checked ? (correct ? ' correct' : ' wrong') : ''));
+  card.id = 'question-' + q.id;
+
+  const meta = element('div', 'q-meta');
+  const bookmark = button('', 'bookmark', () => {
+    state.stars = state.stars.includes(q.id) ? state.stars.filter(id => id !== q.id) : [...state.stars, q.id];
+    save();
+    if (filter === 'star') render();
+    else { updateBookmark(); renderFilters(); }
+  });
+  function updateBookmark() {
+    const starred = state.stars.includes(q.id);
+    bookmark.textContent = starred ? '★' : '☆';
+    bookmark.classList.toggle('on', starred);
+    bookmark.setAttribute('aria-pressed', String(starred));
+    bookmark.setAttribute('aria-label', 'Избранное, вопрос ' + displayNumber(q));
+    bookmark.title = starred ? 'Убрать из избранного' : 'В избранное';
+  }
+  updateBookmark();
+  meta.append(element('span', 'q-label', 'Вопрос ' + displayNumber(q) + ' / ' + TOPICS[q.topic]), bookmark);
+
+  const heading = element('h3', '', q.prompt);
+  heading.id = 'heading-' + q.id;
+  card.setAttribute('aria-labelledby', heading.id);
+  card.append(meta, heading);
+  if (q.image) card.append(stimulus(q));
+  card.append(element('p', 'hint', inputHints[q.type]));
+  const controls = element('div', 'options');
+  controls.setAttribute('role', 'group');
+  controls.setAttribute('aria-labelledby', heading.id);
+  const readAnswer = renderControls(q, answer, checked, controls);
+  card.append(controls);
+
+  const foot = element('div', 'card-foot');
+  card.append(foot);
+  if (checked) {
+    foot.append(element('span', 'status ' + (correct ? 'ok' : 'bad'), correct ? '✓ Верно' : '× Есть ошибка'));
+    foot.append(button('Решить ещё раз', 'ghost', () => {
+      delete state.records[q.id];
+      delete state.drafts[q.id];
+      save();
+      refreshCard(q, card);
+    }));
+    card.append(review(q, answer, correct ? 'Почему это верно' : 'Разбор ответа', !correct));
+    return card;
+  }
+
+  if (state.session) {
+    const note = element('span', 'hint');
+    foot.append(note);
+    controls.addEventListener('input', () => {
+      state.session.answers[q.id] = readAnswer();
+      updateNote();
+      save();
+      renderProgress();
+    });
+    function updateNote() {
+      note.textContent = complete(q, readAnswer()) ? 'Ответ заполнен' : 'Ответ пока не заполнен';
+    }
+    updateNote();
+    return card;
+  }
+
+  if (!q.graded) {
+    foot.append(element('span', 'hint', 'Ключ к этому заданию недоступен.'));
+    controls.addEventListener('input', () => {
+      state.drafts[q.id] = readAnswer();
+      save();
+    });
+    return card;
+  }
+
+  const check = button('Проверить ответ', 'primary check', () => {
+    const selected = readAnswer();
+    if (!complete(q, selected)) return;
+    state.records[q.id] = selected;
+    delete state.drafts[q.id];
+    save();
+    refreshCard(q, card, true);
+  });
+  check.disabled = !complete(q, answer);
+  foot.append(check);
+  if (q.type === 'text') {
+    controls.addEventListener('keydown', event => { if (event.key === 'Enter') check.click(); });
+  }
+  controls.addEventListener('input', () => {
+    const selected = readAnswer();
+    state.drafts[q.id] = selected;
+    check.disabled = !complete(q, selected);
+    save();
+  });
+  return card;
+}
+
+function refreshCard(q, oldCard, checked = false) {
+  renderProgress();
+  renderTopics();
+  renderFilters();
+  if (!matches(q, filter)) {
+    renderList();
+    $('topicTitle').focus({ preventScroll: true });
+    return;
+  }
+  const card = makeCard(q);
+  oldCard.replaceWith(card);
+  const target = checked ? card.querySelector('summary') : card.querySelector('input, select');
+  target?.focus({ preventScroll: true });
+}
+
+function renderList() {
+  const root = $('questions');
+  const list = scope().filter(q => matches(q, filter) && (!query || normalized([
+    q.prompt, q.image?.alt || '', ...(q.opts || []).map(option => option.text), ...(q.rows || []).map(row => row.label),
+  ].join(' ')).includes(query)));
+  const title = state.session ? 'Вопросы теста' : BLOCK_TITLES[block];
+  $('topicTitle').textContent = topic === 'all' ? title : TOPICS[Number(topic)];
+  $('shownCount').textContent = 'Показано ' + list.length + ' из ' + scope().length;
+  root.replaceChildren(...list.map(makeCard));
+  if (!list.length) root.append(element('p', 'empty', 'По этим условиям вопросов нет.'));
+}
+
+function renderResult() {
+  const panel = $('resultPanel');
+  const items = state.result?.items;
+  panel.replaceChildren();
+  panel.hidden = !items || Boolean(state.session) || questionBlock(byId.get(items[0].id)) !== block;
+  if (panel.hidden) return;
+  const errors = items.filter(item => !isCorrect(byId.get(item.id), item.answer));
+  const missing = items.filter(item => !complete(byId.get(item.id), item.answer)).length;
+  const good = items.length - errors.length;
+  const row = element('div', 'row');
+  row.append(element('h2', '', 'Результат теста'), button('Свернуть', 'ghost', () => {
+    state.result = null;
+    save();
+    renderResult();
+  }));
+  panel.append(row, element('p', '', 'Верно ' + good + ' из ' + items.length +
+      ' · ' + Math.round(good / items.length * 100) + '%' + (missing ? ' · заполнены не полностью: ' + missing : '')));
+  if (errors.length) panel.append(button('Повторить ошибки теста', 'secondary', () => {
+    startSession(shuffled(errors.map(item => byId.get(item.id))));
+  }));
+  const details = element('details', 'explanation');
+  details.append(element('summary', '', 'Разбор вопросов (' + items.length + ')'));
+  for (const item of items) {
+    const q = byId.get(item.id);
+    const verdict = isCorrect(q, item.answer) ? '✓' : '×';
+    const detail = review(q, item.answer, verdict + ' Вопрос ' + displayNumber(q) + '. ' + q.prompt);
+    if (q.image) detail.querySelector('summary').after(stimulus(q));
+    details.append(detail);
+  }
+  panel.append(details);
+}
+
+function render() {
+  renderProgress();
+  renderTopics();
+  renderFilters();
+  renderList();
+  renderResult();
+}
+
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pool() {
+  return blockQuestions().filter(q => q.graded && pickedTopics.has(q.topic) && matches(q, poolKind));
+}
+
+function updatePool() {
+  for (const node of $('testTopics').children) node.setAttribute('aria-pressed', String(pickedTopics.has(Number(node.dataset.pickTopic))));
+  for (const node of $('testPool').children) node.setAttribute('aria-pressed', String(node.dataset.pool === poolKind));
+  const count = pool().length;
+  $('testCount').max = Math.max(1, count);
+  if (Number($('testCount').value) > count && count > 0) $('testCount').value = count;
+  $('poolHint').textContent = 'Доступно вопросов: ' + count;
+  $('startSession').disabled = count === 0;
+  $('clearTopics').disabled = pickedTopics.size === 0;
+  $('selectAllTopics').disabled = pickedTopics.size === $('testTopics').childElementCount;
+}
+
+$('openGenerator').onclick = () => {
+  const bank = blockQuestions().filter(q => q.graded);
+  const topicIds = [...new Set(bank.map(q => q.topic))].sort((a, b) => a - b);
+  pickedTopics = new Set(topic === 'all' ? topicIds : topicIds.filter(id => id === Number(topic)));
+  poolKind = 'all';
+  $('testTopics').replaceChildren(...topicIds.map(id => {
+    const node = button('', 'topic-choice', () => {
+      if (pickedTopics.has(id)) pickedTopics.delete(id);
+      else pickedTopics.add(id);
+      updatePool();
+    });
+    node.dataset.pickTopic = id;
+    const title = element('span', 'choice-copy');
+    title.append(element('b', '', TOPICS[id]), element('small', '', 'Вопросов: ' + bank.filter(q => q.topic === id).length));
+    node.append(title, element('span', 'choice-check', '✓'));
+    return node;
+  }));
+  $('testCount').value = 20;
+  updatePool();
+  $('generator').showModal();
+};
+
+$('selectAllTopics').onclick = () => {
+  pickedTopics = new Set([...$('testTopics').children].map(node => Number(node.dataset.pickTopic)));
+  updatePool();
+};
+$('clearTopics').onclick = () => { pickedTopics.clear(); updatePool(); };
+$('testPool').onclick = event => {
+  const selected = event.target.closest('[data-pool]');
+  if (selected) { poolKind = selected.dataset.pool; updatePool(); }
+};
+$('closeGenerator').onclick = () => $('generator').close();
+$('startSession').onclick = () => {
+  if (!$('testCount').reportValidity()) return;
+  const items = shuffled(pool()).slice(0, Number($('testCount').value));
+  if (!items.length) return;
+  $('generator').close();
+  startSession(items);
+};
+
+function startSession(items) {
+  if (!items.length) return;
+  state.session = { ids: items.map(q => q.id), answers: {} };
+  state.result = null;
+  resetFilters();
+  save();
+  render();
+  $('sessionBanner').scrollIntoView({ block: 'start' });
+  $('finishSession').focus({ preventScroll: true });
+}
+
+function finishSession() {
+  const items = state.session.ids.map(id => ({ id, answer: state.session.answers[id] || [] }));
+  for (const item of items) {
+    if (!hasAnswer(byId.get(item.id), item.answer)) continue;
+    state.records[item.id] = item.answer;
+    delete state.drafts[item.id];
+  }
+  state.session = null;
+  state.result = { items };
+  resetFilters();
+  save();
+  render();
+  $('resultPanel').scrollIntoView({ block: 'start' });
+}
+
+$('finishSession').onclick = () => {
+  const missing = state.session.ids.filter(id => !complete(byId.get(id), state.session.answers[id] || [])).length;
+  if (missing) confirmAction('Завершить тест?', 'Вопросов без полного ответа: ' + missing + '. Они будут учтены как ошибки.', finishSession);
+  else finishSession();
+};
+$('cancelSession').onclick = () => confirmAction('Выйти из теста?', 'Ответы текущей попытки будут удалены. Ранее проверенные задания сохранятся.', () => {
+  state.session = null;
+  resetFilters();
+  save();
+  render();
+});
+$('retryErrors').onclick = () => startSession(shuffled(scope().filter(q => status(q) === 'wrong')));
+$('search').oninput = event => { query = normalized(event.target.value); renderList(); };
+$('blockTabs').onclick = event => {
+  const tab = event.target.closest('[data-block]');
+  if (!tab || state.session) return;
+  block = tab.dataset.block;
+  resetFilters();
+  render();
+};
+
+function restoreView() {
+  block = state.session ? questionBlock(byId.get(state.session.ids[0])) :
+    state.result ? questionBlock(byId.get(state.result.items[0].id)) : DEFAULT_BLOCK;
+  resetFilters();
+  render();
+}
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = element('a');
+  link.href = url;
+  link.download = SUBJECT + '-progress.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.addEventListener('click', event => {
+  const action = event.target.closest('[data-action]')?.dataset.action;
+  if (action === 'export') exportProgress();
+  if (action === 'import') $('importFile').click();
+  if (action === 'reset') confirmAction('Сбросить весь прогресс?', 'Ответы, избранное и текущий тест будут удалены.', () => {
+    state = emptyState();
+    save();
+    restoreView();
+  });
+});
+
+$('importFile').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 2000000) throw new Error('Файл прогресса слишком большой.');
+    const imported = normalizeState(JSON.parse(await file.text()));
+    confirmAction('Загрузить прогресс?', 'Сохранённые ответы и избранное будут заменены данными из файла.', () => {
+      state = imported;
+      save();
+      restoreView();
+    });
+  } catch (error) {
+    toast(error instanceof SyntaxError ? 'Файл прогресса должен быть в формате JSON.' : error.message);
+  }
+};
+
+document.title = BANK.title;
+$('quizTitle').textContent = BANK.title;
+$('blockBar').hidden = questionsByBlock.size === 1;
+for (const [id, questions] of questionsByBlock) {
+  const tab = element('button', '', BLOCK_TITLES[id] + ' ' + questions.length);
+  tab.type = 'button';
+  tab.dataset.block = id;
+  $('blockTabs').append(tab);
+}
+restoreView();
+
+</script>
+</body>
+</html>
